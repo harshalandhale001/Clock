@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Clock</title>
+  <style>
+    body { font-family: Arial; background: #111; color: #0f0; text-align: center; margin-top: 80px; }
+    #time { font-size: 48px; }
+  </style>
+</head>
+<body>
+  <h1>Digital Clock</h1>
+  <div id="time"></div>
+  <p id="date"></p>
+  <h2 id="greeting"></h2>
+
+  <script>
+    function showTime() {
+      const now = new Date();
+      document.getElementById("time").textContent = now.toLocaleTimeString("en-IN");
+      document.getElementById("date").textContent = now.toDateString();
+      const hour = now.getHours();
+let greeting;
+
+if (hour < 12) {
+  greeting = "Good morning ☀️";
+} else if (hour < 17) {
+  greeting = "Good afternoon 🌤️";
+} else {
+  greeting = "Good evening 🌙";
+}
+
+document.getElementById("greeting").textContent = greeting;
+    }
+
+    showTime();
+    setInterval(showTime, 1000);
+  </script>
+</body>
+</html>
